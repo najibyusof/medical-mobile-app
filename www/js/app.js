@@ -188,17 +188,14 @@ function emptyCard(message, iconName) {
 // ---------- login ----------
 function renderLogin() {
   root.innerHTML = '<div class="login-page">'
+    + '<main class="login-shell">'
     + '<section class="login-hero">'
-    + '<div class="brand-line"><span class="brand-mark"><img src="img/logo.svg" alt=""></span><span>' + esc(t('app.name')) + '</span></div>'
+    + '<span class="login-logo"><img src="img/logo.svg" alt=""></span>'
+    + '<span class="login-brand">' + esc(t('app.name')) + '</span>'
     + '<h1>' + esc(t('login.headline')) + '</h1>'
     + '<p>' + esc(t('login.subtitle')) + '</p>'
-    + '<ul class="login-features">'
-    + '<li><span class="f-icon">' + icon('shield', 'ic') + '</span><span>' + esc(t('login.feature1')) + '</span></li>'
-    + '<li><span class="f-icon">' + icon('cloud', 'ic') + '</span><span>' + esc(t('login.feature2')) + '</span></li>'
-    + '<li><span class="f-icon">' + icon('lock', 'ic') + '</span><span>' + esc(t('login.feature3')) + '</span></li>'
-    + '</ul>'
     + '</section>'
-    + '<div class="login-sheet">'
+    + '<div>'
     + alerts()
     + '<div class="login-card">'
     + '<h2>' + esc(t('login.formTitle')) + '</h2>'
@@ -210,9 +207,10 @@ function renderLogin() {
     + (state.busy ? '<span class="spinner"></span>' + esc(t('login.busy')) : icon('arrow-right', 'ic-sm') + esc(t('login.submit')))
     + '</button>'
     + '</form></div>'
-    + '<div class="note">' + icon('shield', 'ic') + '<span>' + esc(t('login.readonly')) + '</span></div>'
+    + '<div class="login-note">' + icon('lock', 'ic') + '<span>' + esc(t('login.readonly')) + '</span></div>'
     + '<p class="version">' + esc(t('profile.version')) + '</p>'
     + '</div>'
+    + '</main>'
     + '</div>';
 }
 
@@ -853,6 +851,23 @@ root.addEventListener('submit', async function (e) {
     e.preventDefault();
     await onLoginSubmit();
   }
+});
+
+// Toggle the compact login layout while a field has focus (keyboard open), so the
+// Log in button stays on screen above the keyboard.
+root.addEventListener('focusin', function (e) {
+  if (!e.target || !e.target.closest || !e.target.closest('#login-form input')) return;
+  const page = root.querySelector('.login-page');
+  if (page) page.classList.add('kb-open');
+});
+root.addEventListener('focusout', function (e) {
+  if (!e.target || !e.target.closest || !e.target.closest('#login-form input')) return;
+  setTimeout(function () {
+    const form = document.getElementById('login-form');
+    if (form && form.contains(document.activeElement)) return;
+    const page = root.querySelector('.login-page');
+    if (page) page.classList.remove('kb-open');
+  }, 150);
 });
 
 window.addEventListener('hashchange', function () {
