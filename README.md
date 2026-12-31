@@ -64,6 +64,34 @@ adb install platforms/android/app/build/outputs/apk/debug/app-debug.apk
 - The Cordova WebView loads the app assets from `http://localhost` (`scheme=http` in `config.xml`). Add `http://localhost` to `WEB_ALLOWED_ORIGINS` in the backend server's `.env`.
 - `config.xml` includes `resources/android/xml/network_security_config.xml`: HTTPS is required for all servers except the local test hosts `10.0.2.2`, `localhost` and `127.0.0.1`. Use HTTPS for real use and do not send medical data over plain HTTP on public networks.
 
+### Install the signed App Bundle on a phone (bundletool)
+
+A phone cannot install an `.aab` file directly. Use bundletool to build device APKs from the bundle, then install them. Put the bundletool jar and any password file in a temporary folder outside the repository, and delete them after use.
+
+```bash
+# 1. Build device APKs from the signed bundle and sign them with the release key.
+#    bundletool needs the pass: or file: prefix for password values.
+java -jar bundletool-all-1.18.3.jar build-apks \
+  --bundle=platforms/android/app/build/outputs/bundle/release/app-release.aab \
+  --output=app-release.apks \
+  --ks="$HOME/.myfamilyhealth-release/myfamilyhealth-release.p12" \
+  --ks-key-alias=myfamilyhealth \
+  --ks-pass=file:/tmp/ks-pass.txt \
+  --key-pass=file:/tmp/key-pass.txt
+
+# 2. Remove the old app, then install the bundle splits on the phone.
+#    These are the commands used for the Huawei LIO-N29 test (device J7R0220226001355).
+adb -s J7R0220226001355 uninstall my.familyhealth.app
+java -jar bundletool-all-1.18.3.jar install-apks \
+  --apks=app-release.apks \
+  --device-id=J7R0220226001355
+
+# 3. Check the installed splits (base + arm64_v8a + en + xxhdpi on the Huawei phone).
+adb -s J7R0220226001355 shell pm path my.familyhealth.app
+```
+
+To update an existing install with the same key, leave out the `uninstall` step.
+
 **Status:** the debug APK builds and was installed and tested on an Android 14 (API 34) x86_64 phone emulator, including SQLCipher and airplane-mode sync flows, on the redesigned build on the `CJ_Phone` Pixel 9 emulator (main screens, BM toggle, offline mode), and on an Android 14 Pixel Tablet emulator (tablet layout, landscape and portrait, offline mode) (see Verification notes). On a physical Alldocube iPlay 40 tablet (Android 10), demo login and sync were verified with a USB reverse link to the local backend. On a physical Huawei LIO-N29 phone (Android 10), the debug APK passed login, sync, main screens and patient tabs, BM toggle, airplane-mode offline reading, cold start offline, cache-expiry blocking, reconnect sync, new/changed/removed records, revoked-patient removal, offline login blocking, logout and the back button (see Verification notes). The signed release APK (v2/v3 signatures, zipaligned, not debuggable) passed install, login, bootstrap sync, screens and patient tabs, BM toggle, offline cold start, reconnect sync, logout and the offline login block on the same phone. The signed App Bundle was installed with bundletool 1.18.3 on the same phone (base + arm64_v8a + en + xxhdpi splits) and passed a fresh owner login, bootstrap sync, patients/conditions and Profile SQLCipher check (see Verification notes). Other Android versions and a Play Store upload were **not** tested.
 
 ## How it works
