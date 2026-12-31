@@ -39,8 +39,9 @@ Requirements: Node.js 20+, JDK 17, Android Studio with Android SDK, `ANDROID_HOM
 npm install
 npm run prepare:android             # cordova platform add android
 npm run build:android               # debug APK
-npm run build:android:release:apk   # signed release APK
-npm run build:android:release       # release App Bundle (AAB)
+npm run build:android:release:apk      # signed release APK
+npm run build:android:release:bundle   # signed release App Bundle (AAB)
+npm run build:android:release          # raw Cordova release App Bundle (no signing script)
 ```
 
 Debug APK output: `platforms/android/app/build/outputs/apk/debug/app-debug.apk`.
@@ -48,8 +49,9 @@ Debug APK output: `platforms/android/app/build/outputs/apk/debug/app-debug.apk`.
 ### Release signing
 
 - `npm run build:android:release:apk` runs `scripts/build-release-apk.js`: Cordova builds the APK with `--packageType=apk`, then the script zipaligns it, signs it with `apksigner` (v2/v3) and verifies the signature. Output: `platforms/android/app/build/outputs/apk/release/app-release.apk`.
-- Signing material must stay outside the repository. The script reads `keystore`, `storePassword`, `keyPassword` and `keyAlias` from `~/.myfamilyhealth-release/credentials.properties` (or the file named by `ANDROID_KEYSTORE_PROPERTIES`), or from `ANDROID_KEYSTORE`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and optional `ANDROID_KEY_PASSWORD` / `ANDROID_KEYSTORE_TYPE`. It stops if the keystore or credentials file is inside the project folder and never prints passwords.
-- `npm run build:android:release` produces an App Bundle (`platforms/android/app/build/outputs/bundle/release/app-release.aab`). Sign it with `jarsigner` using the same key, or use bundletool (`build-apks` / `install-apks`) for device installs. Always use the same signing key for updates and back up the keystore and password file.
+- `npm run build:android:release:bundle` runs `scripts/build-release-aab.js`: Cordova builds the App Bundle with `--packageType=bundle`, then the script signs it with `jarsigner` (SHA256withRSA, SHA-256 digest), verifies it with `jarsigner -verify`, prints the certificate SHA-256 and replaces the bundle with the signed copy. Output: `platforms/android/app/build/outputs/bundle/release/app-release.aab`. Use bundletool (`build-apks` / `install-apks`) to install it on a device; use the same key for every Play Store upload.
+- Signing material must stay outside the repository. Both signing scripts share `scripts/release-config.js` and read `keystore`, `storePassword`, `keyPassword` and `keyAlias` from `~/.myfamilyhealth-release/credentials.properties` (or the file named by `ANDROID_KEYSTORE_PROPERTIES`), or from `ANDROID_KEYSTORE`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and optional `ANDROID_KEY_PASSWORD` / `ANDROID_KEYSTORE_TYPE`. They stop if the keystore or credentials file is inside the project folder and never print passwords (passwords go to the signing tools through child environment variables only).
+- `npm run build:android:release` runs raw Cordova release output without the signing script. Always use the same signing key for updates and back up the keystore and password file.
 - `node_modules/`, `platforms/`, `plugins/`, build outputs and signing files are ignored by Git. After cloning, run `npm install` and `npm run prepare:android` to generate the Android platform and restore the Cordova plugins.
 
 Install on a device or emulator:
@@ -78,6 +80,8 @@ adb install platforms/android/app/build/outputs/apk/debug/app-debug.apk
 | `www/js/db.js` | Storage: SQLCipher encrypted SQLite on Android via `cordova-sqlcipher-adapter`; `localStorage` fallback in the browser preview |
 | `www/js/i18n.js` | English and Bahasa Melayu strings |
 | `scripts/build-release-apk.js` | Release APK build, zipalign, signing and verification script |
+| `scripts/build-release-aab.js` | Release App Bundle build, signing and verification script |
+| `scripts/release-config.js` | Shared outside-repo signing configuration loader and project-folder guard |
 
 - **Encrypted storage:** on Android the cache and the session (`{token, user}`) are stored in an encrypted SQLite database. The key is derived from the device ID (`device.uuid` plus an app salt; SHA-256).
 - **Sync:** downloads the patient data bundle from `/api/v1/sync/bootstrap`, then updates through `/api/v1/sync/changes`. Access revocations remove data at the next sync.
