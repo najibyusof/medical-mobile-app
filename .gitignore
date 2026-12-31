@@ -1,0 +1,40 @@
+# Dependencies
+/node_modules
+
+# Generated Cordova platform and plugin files
+/platforms
+/plugins
+
+# Build output
+*.apk
+*.aab
+*.apks
+*.idsig
+*.ap_
+*.dex
+
+# Signing material and credentials (keep outside the repository)
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.pem
+credentials.properties
+release-signing.properties
+build.json
+signing.properties
+
+# Local environment and logs
+.env
+.env.*
+!.env.example
+*.log
+npm-debug.log*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo

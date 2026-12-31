@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="my.familyhealth.app" version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0" xmlns:android="http://schemas.android.com/apk/res/android">
+    <name>MyFamily Health</name>
+    <description>MyFamily Health mobile companion: secure offline read-only access to your family's medical records.</description>
+    <author email="support@myfamilyhealth.example" href="https://myfamilyhealth.example">MyFamily Health</author>
+    <content src="index.html" />
+    <access origin="*" />
+    <allow-navigation href="*" />
+    <allow-intent href="http://*/*" />
+    <allow-intent href="https://*/*" />
+    <preference name="DisallowOverscroll" value="true" />
+    <preference name="android-minSdkVersion" value="24" />
+    <preference name="android-targetSdkVersion" value="34" />
+    <!-- Allow portrait and landscape so tablets use the full screen (a portrait lock is letterboxed on Android 14+ tablets). The CSS switches to the tablet layout at 720 px wide and wider. -->
+    <preference name="Orientation" value="default" />
+    <preference name="BackgroundColor" value="#fff4f6fb" />
+    <preference name="StatusBarOverlaysWebView" value="false" />
+    <preference name="StatusBarBackgroundColor" value="#ffffff" />
+    <preference name="StatusBarStyle" value="default" />
+    <preference name="SplashMaintainAspectRatio" value="true" />
+    <preference name="AndroidInsecureFileModeEnabled" value="false" />
+    <platform name="android">
+        <preference name="AndroidPersistentFileLocation" value="Internal" />
+        <!-- Serve the local app assets from http://localhost so the WebView can call a local HTTP API
+             without mixed-content blocking. The OS network security config still allows cleartext
+             only for 10.0.2.2, localhost and 127.0.0.1; all other servers must use HTTPS. -->
+        <preference name="scheme" value="http" />
+        <!-- HTTPS only, except the local test hosts listed in network_security_config.xml. -->
+        <resource-file src="resources/android/xml/network_security_config.xml" target="app/src/main/res/xml/network_security_config.xml" />
+        <!-- App icon: legacy launcher icons, adaptive icon layers (API 26+) and splash mark. -->
+        <resource-file src="resources/android/icon/ic_launcher_ldpi.png" target="app/src/main/res/mipmap-ldpi/ic_launcher.png" />
+        <resource-file src="resources/android/icon/ic_launcher_mdpi.png" target="app/src/main/res/mipmap-mdpi/ic_launcher.png" />
+        <resource-file src="resources/android/icon/ic_launcher_hdpi.png" target="app/src/main/res/mipmap-hdpi/ic_launcher.png" />
+        <resource-file src="resources/android/icon/ic_launcher_xhdpi.png" target="app/src/main/res/mipmap-xhdpi/ic_launcher.png" />
+        <resource-file src="resources/android/icon/ic_launcher_xxhdpi.png" target="app/src/main/res/mipmap-xxhdpi/ic_launcher.png" />
+        <resource-file src="resources/android/icon/ic_launcher_xxxhdpi.png" target="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" />
+        <resource-file src="resources/android/icon/ic_launcher_background_ldpi.png" target="app/src/main/res/mipmap-ldpi-v26/ic_launcher_background.png" />
+        <resource-file src="resources/android/icon/ic_launcher_foreground_ldpi.png" target="app/src/main/res/mipmap-ldpi-v26/ic_launcher_foreground.png" />
+        <resource-file src="resources/android/icon/ic_launcher_monochrome_ldpi.png" target="app/src/main/res/mipmap-ldpi-v26/ic_launcher_monochrome.png" />
+        <resource-file src="resources/android/icon/ic_launcher_background_mdpi.png" target="app/src/main/res/mipmap-mdpi-v26/ic_launcher_background.png" />
+        <resource-file src="resources/android/icon/ic_launcher_foreground_mdpi.png" target="app/src/main/res/mipmap-mdpi-v26/ic_launcher_foreground.png" />
+        <resource-file src="resources/android/icon/ic_launcher_monochrome_mdpi.png" target="app/src/main/res/mipmap-mdpi-v26/ic_launcher_monochrome.png" />
+        <resource-file src="resources/android/icon/ic_launcher_background_hdpi.png" target="app/src/main/res/mipmap-hdpi-v26/ic_launcher_background.png" />
+        <resource-file src="resources/android/icon/ic_launcher_foreground_hdpi.png" target="app/src/main/res/mipmap-hdpi-v26/ic_launcher_foreground.png" />
+        <resource-file src="resources/android/icon/ic_launcher_monochrome_hdpi.png" target="app/src/main/res/mipmap-hdpi-v26/ic_launcher_monochrome.png" />
+        <resource-file src="resources/android/icon/ic_launcher_background_xhdpi.png" target="app/src/main/res/mipmap-xhdpi-v26/ic_launcher_background.png" />
+        <resource-file src="resources/android/icon/ic_launcher_foreground_xhdpi.png" target="app/src/main/res/mipmap-xhdpi-v26/ic_launcher_foreground.png" />
+        <resource-file src="resources/android/icon/ic_launcher_monochrome_xhdpi.png" target="app/src/main/res/mipmap-xhdpi-v26/ic_launcher_monochrome.png" />
+        <resource-file src="resources/android/icon/ic_launcher_background_xxhdpi.png" target="app/src/main/res/mipmap-xxhdpi-v26/ic_launcher_background.png" />
+        <resource-file src="resources/android/icon/ic_launcher_foreground_xxhdpi.png" target="app/src/main/res/mipmap-xxhdpi-v26/ic_launcher_foreground.png" />
+        <resource-file src="resources/android/icon/ic_launcher_monochrome_xxhdpi.png" target="app/src/main/res/mipmap-xxhdpi-v26/ic_launcher_monochrome.png" />
+        <resource-file src="resources/android/icon/ic_launcher_background_xxxhdpi.png" target="app/src/main/res/mipmap-xxxhdpi-v26/ic_launcher_background.png" />
+        <resource-file src="resources/android/icon/ic_launcher_foreground_xxxhdpi.png" target="app/src/main/res/mipmap-xxxhdpi-v26/ic_launcher_foreground.png" />
+        <resource-file src="resources/android/icon/ic_launcher_monochrome_xxxhdpi.png" target="app/src/main/res/mipmap-xxxhdpi-v26/ic_launcher_monochrome.png" />
+        <resource-file src="resources/android/splash/ic_cdv_splashscreen.xml" target="app/src/main/res/drawable/ic_cdv_splashscreen.xml" />
+        <edit-config file="app/src/main/AndroidManifest.xml" target="/manifest/application" mode="merge">
+            <application android:networkSecurityConfig="@xml/network_security_config" />
+        </edit-config>
+    </platform>
+    <plugin name="cordova-sqlcipher-adapter" spec="~0.3.0" />
+    <plugin name="cordova-plugin-network-information" spec="^3.0.0" />
+    <plugin name="cordova-plugin-statusbar" spec="^4.0.0" />
+    <plugin name="cordova-plugin-device" spec="^3.0.0" />
+</widget>

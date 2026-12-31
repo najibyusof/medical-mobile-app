@@ -1,0 +1,33 @@
+{
+  "name": "myfamily-health-mobile",
+  "displayName": "MyFamily Health",
+  "version": "1.0.0",
+  "description": "MyFamily Health Cordova mobile companion (offline read-only, encrypted SQLite cache).",
+  "private": true,
+  "scripts": {
+    "prepare:android": "cordova platform add android",
+    "build:android": "cordova build android",
+    "build:android:release": "cordova build android --release",
+    "build:android:release:apk": "node scripts/build-release-apk.js",
+    "serve:www": "php -S 127.0.0.1:8082 -t www"
+  },
+  "devDependencies": {
+    "cordova": "^12.0.0",
+    "cordova-android": "^13.0.0",
+    "cordova-plugin-device": "^3.0.0",
+    "cordova-plugin-network-information": "^3.1.0",
+    "cordova-plugin-statusbar": "^4.0.0",
+    "cordova-sqlcipher-adapter": "^0.3.0"
+  },
+  "cordova": {
+    "platforms": [
+      "android"
+    ],
+    "plugins": {
+      "cordova-sqlcipher-adapter": {},
+      "cordova-plugin-network-information": {},
+      "cordova-plugin-statusbar": {},
+      "cordova-plugin-device": {}
+    }
+  }
+}

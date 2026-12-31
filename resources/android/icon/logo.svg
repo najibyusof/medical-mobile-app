@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="MyFamily Health">
+  <defs>
+    <linearGradient id="mfh-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4361ee"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#mfh-bg)"/>
+  <path fill="#ffffff" fill-rule="evenodd" d="M256 410C236 392 100 300 100 197C100 140 144 103 194 103C223 103 246 117 256 138C266 117 289 103 318 103C368 103 412 140 412 197C412 300 276 392 256 410ZM227 188H285V221H318V279H285V312H227V279H194V221H227Z"/>
+</svg>
